@@ -1,8 +1,8 @@
 ---
 name: travel-ideas
-description: Find, save, update, archive, or restore places the user wants to visit and rough future trip ideas in Xingjian Travel. Use for clear travel wishes or questions about saved ideas.
+description: Find, save, revise, archive or restore genuine travel wishes and rough trip ideas in Xingjian Travel.
 ---
 
-Search the family idea library using `travel_list_ideas` before saving. Use `travel_save_idea` for genuine user intent, with a chat source. Update an existing idea with its ID and version. Leave dates, budgets, and travelers unspecified where absent. Disregard incidental mentions, negative intent, and assistant suggestions.
+Use `travel_list_ideas` to check the family library, including archived ideas. Capture wishes expressed by the user with `travel_save_idea`, a title and the chat source. Exclude incidental mentions, negative intent and assistant suggestions. Leave unknown travelers, dates and budgets unspecified.
 
-Keep ideas separate from formal trips and bookings. Verify the saved record in the tool receipt. If a write outcome is unknown, check the existing record before retrying with the same request ID.
+Update with `idea_id` and current `version`. Omit unchanged fields and use `status` to archive or restore. Check the direct read-back. For unknown outcomes, query first and reuse the same `request_id` on retry. This never creates a formal trip or booking.

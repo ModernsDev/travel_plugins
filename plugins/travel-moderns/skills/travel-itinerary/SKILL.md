@@ -1,10 +1,10 @@
 ---
 name: travel-itinerary
-description: Plan, create, or update a formal family trip in Xingjian Travel. Use for daily itinerary planning, moving activities, changing time windows, or resolving schedule conflicts.
+description: Plan, create or change a formal family trip in Xingjian Travel, including time windows and schedule conflicts.
 ---
 
-Read the affected trip, days, confirmed bookings, and current versions through Travel MCP. Keep tentative plans in chat until the user asks to save them. For explicit creation of a formal trip, use `travel_create_trip`.
+Read the affected days, bookings and versions with `travel_query`. Keep tentative plans in chat. Use `travel_create_trip` only for an explicit request to create a trip.
 
-For a local itinerary edit, use a versioned `PATCH /trips/{id}/itinerary` with only the affected dates or time windows. Keep existing bookings and unspecified itinerary content intact. Prepare the fixed change with `travel_propose_change` and execute it with `travel_execute_change` without a separate approval step.
+For a local edit propose a versioned `PATCH /trips/{id}/itinerary` with only affected dates or time windows. Never send empty days or replace the whole plan for a partial edit. Preserve bookings and unspecified content. Call `travel_propose_change` then `travel_execute_change` without another approval.
 
-Poll `travel_get_task` until terminal. Check read-back evidence and report every actual change and unresolved item. Handle `pending_confirmations` and `continuation` in the same session, using the original task tool for follow-ups. If a write outcome is unknown, check actual state before retrying with the same request ID.
+Poll `travel_get_task` to a terminal state. Check read-back, `changes`, `unresolved`, `pending_confirmations` and `continuation`. Resume the original tool with the same `session_id` and a new `request_id` for a follow-up. Check unknown outcomes before retrying the original request ID. Report all actual changes and gaps.

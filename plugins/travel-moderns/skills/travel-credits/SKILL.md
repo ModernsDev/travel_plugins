@@ -1,8 +1,8 @@
 ---
 name: travel-credits
-description: Find, record, or correct supplier-issued travel credits in Xingjian Travel. Use for credit balances, holders, currencies, restrictions, and travel-by or book-by deadlines.
+description: Look up, record or correct supplier-issued travel credits in Xingjian Travel, including balances, restrictions and deadlines.
 ---
 
-Search with `travel_list_credits` and deduplicate by holder, supplier, and documented source. Use `travel_save_credit` to record evidenced facts. Include the original amount, remaining balance, currency, holder, restrictions, and deadline type where known. A travel-by deadline is distinct from a book-by deadline. Keep unverified imports and expected settlements separate from available balances.
+Search `travel_list_credits` by holder and supplier. Deduplicate against the source. Unverified imports and expected settlements cannot establish an available balance. Never add settlement amounts to credit balances. Distinguish travel-by from book-by deadlines.
 
-Use the current ID and version for updates. Verify the saved record in the tool receipt. If a write outcome is unknown, check the existing record before retrying with the same request ID. Using or transferring credit requires a separate authorized supplier capability.
+Use `travel_save_credit` separately for each original traveler. New records require `owner_id`, `provider`, `code`, `original_amount`, `remaining_amount`, `currency` and `evidence`. Corrections require `credit_id`, current `version` and evidence. Include known restrictions and deadline type. Verify the direct receipt. If the outcome is unknown, check records first and reuse `request_id` for the same request. Redemption and transfer require a separate authorized supplier capability.
